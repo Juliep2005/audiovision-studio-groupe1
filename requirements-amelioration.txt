@@ -1,0 +1,5 @@
+# Partie 4B – Amélioration (égalisation, compression, normalisation)
+soundfile
+scipy
+numpy
+pyloudnorm>=0.1
