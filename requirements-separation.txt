@@ -1,0 +1,7 @@
+# Partie 2 – Séparation des voix (processeur, sans carte NVIDIA)
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+asteroid>=0.7
+soundfile
+scipy
+numpy
