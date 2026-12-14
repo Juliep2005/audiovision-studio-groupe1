@@ -1,0 +1,5 @@
+# Partie 5 – Interface
+PySide6>=6.5
+soundfile
+numpy
+# Export MP3 : pydub (déjà dans requirements-import.txt) et FFmpeg
