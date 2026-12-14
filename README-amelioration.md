@@ -1,0 +1,56 @@
+# AudioVision Studio – Moteur vocal (Groupe 1)
+
+Import, séparation, segmentation et nettoyage des voix, puis interface.
+Ce que chaque partie reçoit et renvoie est fixé dans **CONTRAT.md**.
+
+## Qui s'occupe de quels fichiers
+
+| Partie | Responsable | Fichiers |
+|---|---|---|
+| 1. Import | Juliette | `moteur_vocal/import_audio.py`, `tests/test_import_audio.py`, `requirements-import.txt` |
+| 2. Séparation | Bidias | `moteur_vocal/separation.py`, `tests/test_separation.py`, `requirements-separation.txt` |
+| 3. Segmentation | intégrée à la séparation | (dans `moteur_vocal/separation.py`) |
+| 4A. Réparation | Kevin | `moteur_vocal/reparation.py`, `tests/test_reparation.py`, `requirements-reparation.txt` |
+| 4B. Amélioration | à compléter | `moteur_vocal/amelioration.py`, `moteur_vocal/nettoyage.py`, `tests/test_amelioration.py` |
+| 5. Interface | Minela | dossier `interface/`, `exemple_chaine.py` |
+| Commun | livré avec l'import | `README.md`, `CONTRAT.md`, `.gitignore`, `moteur_vocal/__init__.py`, `exemple_chaine.py` |
+
+Chacun ne modifie que **ses** fichiers : il n'y a donc jamais de conflit Git.
+
+## Ordre des envois
+
+1. Juliette pousse la partie import **avec les fichiers communs** : c'est elle qui crée la structure du dépôt.
+2. Bidias fait `git pull`, copie ses fichiers aux mêmes emplacements, puis pousse. Rien d'autre à modifier : la séparation lit directement le `chemin_wav` renvoyé par l'import.
+3. Kevin fait `git pull`, copie ses fichiers (dont ce README et CONTRAT.md mis à jour pour le découpage 4A / 4B), puis pousse.
+4. La personne de la 4B fait `git pull` **après le push de Kevin**, copie ses fichiers (dont `nettoyage.py`, qui appelle la 4A), puis pousse.
+
+```bash
+git clone <adresse-du-depot>
+cd audiovision-moteur-vocal
+git checkout -b partie-separation    # ou partie-import, etc.
+```
+
+## Livrer sa partie
+
+```bash
+git add moteur_vocal/import_audio.py tests/test_import_audio.py requirements-import.txt
+git commit -m "Partie import : vérification et conversion en WAV"
+git push -u origin partie-import
+```
+
+Puis on ouvre une *pull request* vers `main`. Avant de fusionner, on vérifie que les tests de la partie passent.
+
+## Installer et tester
+
+Il faut **FFmpeg** installé sur l'ordinateur (pour lire MP3, M4A, …).
+
+```bash
+pip install -r requirements-import.txt
+pip install -r requirements-separation.txt
+python tests/test_import_audio.py
+python tests/test_separation.py
+python exemple_chaine.py mon_enregistrement.mp3
+```
+
+Au premier lancement de la séparation, le modèle Conv-TasNet est téléchargé
+depuis Hugging Face (connexion Internet nécessaire), puis gardé en cache.
