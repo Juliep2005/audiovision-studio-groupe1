@@ -1,1 +1,6 @@
+# Partie 4A – Réparation (bruit de fond, filtre 50 Hz, passe-haut)
+noisereduce>=3.0
+soundfile
+scipy
+numpy
 
